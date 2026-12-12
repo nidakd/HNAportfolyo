@@ -1,15 +1,17 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Download } from 'lucide-react';
 
 const MATH_CHARS = '0123456789∑∫π∞√≠≈≤≥+-=*/%Δ∇Ωθλμ';
 
 const DecryptText = ({ text }) => {
+  const reduceMotion = useReducedMotion();
   const [displayText, setDisplayText] = useState(() =>
     text.split('').map(c => c === ' ' ? ' ' : MATH_CHARS[Math.floor(Math.random() * MATH_CHARS.length)]).join('')
   );
 
   useEffect(() => {
+    if (reduceMotion) return;
     let iteration = 0;
     const interval = setInterval(() => {
       setDisplayText(() => {
@@ -33,9 +35,14 @@ const DecryptText = ({ text }) => {
     }, 40);
 
     return () => clearInterval(interval);
-  }, [text]);
+  }, [text, reduceMotion]);
 
-  return <span>{displayText}</span>;
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">{reduceMotion ? text : displayText}</span>
+    </>
+  );
 };
 
 const Home = () => {
@@ -46,7 +53,7 @@ const Home = () => {
       {/* Content */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12 pt-32 md:pt-48">
         <div className="relative z-30 grid grid-cols-1 md:grid-cols-2 gap-8 items-end mb-16 md:mb-24">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
@@ -60,9 +67,9 @@ const Home = () => {
               <span className="sr-only">Hasibe Nida Akdoğan, </span>
               <DecryptText text="Data-Driven" /> <br /> <DecryptText text="Software Developer" />
             </h1>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -85,7 +92,7 @@ const Home = () => {
                 Download CV
               </a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Huge Name & Sandwiched Image */}
@@ -94,16 +101,19 @@ const Home = () => {
           {/* Background Image (Middle layer) */}
           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[100vw] max-w-[1200px] h-[min(78vh,760px)] pointer-events-none z-10 flex justify-center items-end">
             <img
-              src="/img/hero.png"
+              src="/img/hero.webp"
               alt="Hasibe Nida Akdoğan"
+              width="1011"
+              height="1403"
+              fetchPriority="high"
               className="w-full h-full scale-110 origin-bottom object-contain object-bottom opacity-80"
             />
           </div>
 
           {/* Name (In Front of Image) */}
-          <h2 className="relative z-20 w-full text-center whitespace-nowrap text-[min(14vw,190px)] font-bold tracking-tight leading-none select-none drop-shadow-2xl text-white font-[Inter,sans-serif]">
+          <p aria-hidden="true" className="relative z-20 w-full text-center whitespace-nowrap text-[min(14vw,190px)] font-bold tracking-tight leading-none select-none drop-shadow-2xl text-white font-[Inter,sans-serif]">
             Hasibe Nida
-          </h2>
+          </p>
 
           {/* Fade Gradient (Top-most layer) */}
           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[100vw] h-40 bg-gradient-to-t from-[var(--color-darker-bg)] to-transparent z-30 pointer-events-none"></div>

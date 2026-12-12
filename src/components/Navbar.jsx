@@ -1,42 +1,41 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { StaggeredMenu } from './StaggeredMenu';
 
-const sections = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Comments', 'Contact'];
+const sections = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Testimonials', 'Contact'];
 
 const Navbar = () => {
   const [activeSection, setActiveSection] = useState('Home');
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      setIsScrolled(scrollPosition > 50);
-
-      const sectionsElements = sections.map(id => document.getElementById(id));
-      let current = '';
-
-      sectionsElements.forEach(section => {
-        if (section) {
-          const sectionTop = section.offsetTop;
-          if (scrollPosition >= sectionTop - 150) {
-            current = section.getAttribute('id');
-          }
-        }
-      });
-      if (current) setActiveSection(current);
-    };
-
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
+    };
   }, []);
 
   const menuItems = sections.map(sec => ({
-    label: sec === 'Comments' ? 'Testimonials' : sec,
+    label: sec,
     link: `#${sec}`,
-    ariaLabel: sec === 'Comments' ? 'Testimonials' : sec,
+    ariaLabel: sec,
   }));
 
   return (
@@ -68,15 +67,11 @@ const Navbar = () => {
                     ? 'text-black'
                     : 'text-white/80 hover:text-white'
                     }`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
-                  }}
                 >
-                  {section === 'Comments' ? 'Testimonials' : section}
+                  {section}
                 </a>
                 {activeSection === section && (
-                  <motion.div
+                  <m.div
                     layoutId="nav-pill"
                     className="absolute inset-0 z-0 bg-[var(--color-accent)] rounded-full shadow-[0_0_15px_rgba(223,255,0,0.3)]"
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}

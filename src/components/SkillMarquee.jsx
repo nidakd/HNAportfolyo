@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { SiPython, SiPandas, SiNumpy, SiPostgresql, SiReact, SiTypescript, SiDocker, SiGit, SiDotnet } from 'react-icons/si';
 import { BiCube } from 'react-icons/bi';
 
@@ -21,7 +21,7 @@ const SkillMarquee = () => {
 
   return (
     <div className="w-full overflow-hidden bg-[var(--color-darker-bg)] py-8 border-y border-[var(--color-border-color)] opacity-70">
-      <motion.div
+      <m.div
         className="flex whitespace-nowrap"
         animate={{
           x: ['0%', '-50%'],
@@ -41,7 +41,7 @@ const SkillMarquee = () => {
             <skill.icon className="w-14 h-14" />
           </div>
         ))}
-      </motion.div>
+      </m.div>
     </div>
   );
 };

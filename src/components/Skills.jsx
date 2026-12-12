@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Code, Laptop, Database, BarChart3, Box, Wrench, Calculator, Users, Server, Brain } from 'lucide-react';
 
 const skills = [
@@ -20,7 +20,7 @@ const Skills = () => {
   return (
     <section id="Skills" className="py-20 text-center bg-gradient-to-br from-[var(--color-dark-bg)] to-[#0a0e1a] relative scroll-mt-2 overflow-hidden">
       <div className="max-w-6xl mx-auto px-5">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -29,17 +29,17 @@ const Skills = () => {
           <h2 className="text-3xl md:text-4xl uppercase font-bold mb-12 text-accent relative inline-block after:content-[''] after:absolute after:-bottom-4 after:left-1/2 after:-translate-x-1/2 after:w-[60px] after:h-1 after:bg-[var(--color-accent)] after:rounded-sm">
             Technologies & <br /> Tools I Work With
           </h2>
-        </motion.div>
+        </m.div>
       </div>
 
-      <motion.div 
+      <m.div 
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
         className="w-full mt-16 py-4"
       >
-        <motion.div
+        <m.div
           className="flex gap-6 w-max px-3"
           animate={{ x: ['0%', '-50%'] }}
           transition={{ ease: 'linear', duration: 100, repeat: Infinity }}
@@ -47,7 +47,7 @@ const Skills = () => {
           {duplicatedSkills.map((skill, index) => {
             const Icon = skill.icon;
             return (
-              <motion.div
+              <m.div
                 key={index}
                 whileHover={{ y: -10 }}
                 className="w-[280px] sm:w-[320px] md:w-[350px] shrink-0 group relative bg-[var(--color-card-bg)] p-8 rounded-2xl shadow-md border border-[var(--color-border-color)] overflow-hidden transition-all duration-400 hover:shadow-xl hover:bg-[var(--color-card-hover-bg)] hover:border-[var(--color-accent)] text-left flex flex-col"
@@ -60,11 +60,11 @@ const Skills = () => {
                 </div>
                 <h3 className="text-xl font-semibold text-white mb-3">{skill.title}</h3>
                 <p className="text-[var(--color-text-light)] text-sm leading-relaxed flex-grow">{skill.desc}</p>
-              </motion.div>
+              </m.div>
             );
           })}
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
 
       {/* Bottom Glow Line */}
       <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[rgba(188,124,14,0.5)] to-transparent"></div>

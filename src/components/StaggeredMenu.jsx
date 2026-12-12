@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 
 export const StaggeredMenu = ({
   items = [],
@@ -79,12 +79,12 @@ export const StaggeredMenu = ({
         >
           {/* Hamburger / X icon */}
           <div className="relative w-4 h-4 flex flex-col items-center justify-center">
-            <motion.span
+            <m.span
               className="absolute w-full h-[2px] bg-current rounded-full"
               animate={open ? { y: 0, rotate: 45 } : { y: -4, rotate: 0 }}
               transition={{ duration: 0.3, ease: 'easeInOut' }}
             />
-            <motion.span
+            <m.span
               className="absolute w-full h-[2px] bg-current rounded-full"
               animate={open ? { y: 0, rotate: -45 } : { y: 4, rotate: 0 }}
               transition={{ duration: 0.3, ease: 'easeInOut' }}
@@ -98,7 +98,7 @@ export const StaggeredMenu = ({
         {open && (
           <>
             {/* Click away layer */}
-            <motion.div 
+            <m.div 
               className="absolute inset-0 bg-black/20 backdrop-blur-sm pointer-events-auto z-10"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { delay: 0.4 } }}
               onClick={() => setOpen(false)}
@@ -107,7 +107,7 @@ export const StaggeredMenu = ({
             {/* Pre-layers */}
             <div className="absolute inset-0 pointer-events-none z-20 overflow-hidden">
               {colors.map((c, i) => (
-                <motion.div
+                <m.div
                   key={i}
                   custom={i}
                   variants={prelayerVariants}
@@ -121,7 +121,7 @@ export const StaggeredMenu = ({
             </div>
 
             {/* Panel */}
-            <motion.aside
+            <m.aside
               variants={panelVariants}
               initial="closed"
               animate="open"
@@ -129,7 +129,7 @@ export const StaggeredMenu = ({
               className="absolute top-0 right-0 h-full w-full max-w-[420px] bg-[#101010] flex flex-col p-12 px-6 md:p-24 md:px-10 overflow-y-auto pointer-events-auto z-30"
             >
               <nav className="flex-1 flex flex-col gap-5 mt-10">
-                <motion.ul
+                <m.ul
                   variants={listVariants}
                   initial="closed"
                   animate="open"
@@ -138,7 +138,7 @@ export const StaggeredMenu = ({
                 >
                   {items.map((it, idx) => (
                     <div key={it.label + idx} className="overflow-hidden">
-                      <motion.li variants={itemVariants}>
+                      <m.li variants={itemVariants}>
                         <a
                           href={it.link}
                           className="group relative flex items-center gap-4 text-white font-bold text-3xl md:text-4xl cursor-pointer tracking-tight uppercase no-underline w-fit"
@@ -153,12 +153,12 @@ export const StaggeredMenu = ({
                             </span>
                           )}
                         </a>
-                      </motion.li>
+                      </m.li>
                     </div>
                   ))}
-                </motion.ul>
+                </m.ul>
               </nav>
-            </motion.aside>
+            </m.aside>
           </>
         )}
       </AnimatePresence>

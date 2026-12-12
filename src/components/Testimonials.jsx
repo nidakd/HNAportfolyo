@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Star, UserCircle, Quote } from 'lucide-react';
 
 const testimonials = [
@@ -22,7 +22,7 @@ const testimonials = [
     name: 'Sam DARAMROEI',
     role: 'Founder',
     company: 'Cheerio Studios',
-    img: '/img/sam.JPG',
+    img: '/img/sam.jpg',
     text: '"Working with Nida is one of the best experiences you could have as an entrepreneur. She understands your data and works in the best way possible to utilize them for your success!"',
     rating: 5
   }
@@ -47,9 +47,9 @@ const Testimonials = () => {
   };
 
   return (
-    <section id="Comments" className="py-20 px-5 text-center bg-gradient-to-br from-[var(--color-dark-bg)] to-[#0a0e1a] relative scroll-mt-2">
+    <section id="Testimonials" className="py-20 px-5 text-center bg-gradient-to-br from-[var(--color-dark-bg)] to-[#0a0e1a] relative scroll-mt-2">
       <div className="max-w-5xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -59,13 +59,13 @@ const Testimonials = () => {
           <h2 className="text-4xl uppercase font-bold text-white relative inline-block after:content-[''] after:absolute after:-bottom-2.5 after:left-1/2 after:-translate-x-1/2 after:w-[60px] after:h-1 after:bg-[var(--color-accent)] after:rounded-sm">
             Testimonials
           </h2>
-        </motion.div>
+        </m.div>
 
         {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
 
           {/* --- Featured large card: Ozkan (spans 2 rows on desktop) --- */}
-          <motion.div
+          <m.div
             custom={0} variants={cardVariants}
             initial="hidden" whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
@@ -90,10 +90,10 @@ const Testimonials = () => {
               </div>
               <Stars count={t0.rating} />
             </div>
-          </motion.div>
+          </m.div>
 
           {/* --- Prof. Cansu --- */}
-          <motion.div
+          <m.div
             custom={1} variants={cardVariants}
             initial="hidden" whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
@@ -112,10 +112,10 @@ const Testimonials = () => {
               </div>
               <Stars count={t1.rating} />
             </div>
-          </motion.div>
+          </m.div>
 
           {/* --- Sam — accent highlight card --- */}
-          <motion.div
+          <m.div
             custom={2} variants={cardVariants}
             initial="hidden" whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
@@ -137,7 +137,7 @@ const Testimonials = () => {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
         </div>
       </div>
