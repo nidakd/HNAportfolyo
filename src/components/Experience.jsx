@@ -1,73 +1,7 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { m, useScroll, useTransform } from 'framer-motion';
 import { GraduationCap, Award, Languages } from 'lucide-react';
-
-const experiences = [
-  {
-    title: 'Mentor',
-    company: 'GDG on Campus',
-    subtitle: 'Abant Izzet Baysal University',
-    date: 'Sep 2026 – Present',
-    desc: 'Mentor community members and the technical team on software development projects across different technologies.'
-  },
-  {
-    title: 'Software & Technical Team Lead',
-    company: 'GDG on Campus',
-    subtitle: 'Abant Izzet Baysal University',
-    date: 'Sep 2025 – Sep 2026',
-    desc: 'Led a technical team of 5+ members and coordinated project development lifecycles. Co-organized 48 workshops, study groups and coding events reaching 1,500+ participants, and taught a Python 101 workshop as instructor.'
-  },
-  {
-    title: 'Web Design Intern',
-    company: 'Serbay Interactive',
-    subtitle: '',
-    date: 'Jan 2026 – Feb 2026',
-    desc: 'Developed CMS-based websites on Kod8 CMS with responsive, brand-consistent design; edited vector graphics with Inkscape and created QR menus for restaurant clients. Wrote Python scripts to extract web data into CSV and validate SQL database records.'
-  },
-  {
-    title: 'Software Development Intern',
-    company: 'Armada Yazılım / Bilişim Vadisi',
-    subtitle: '',
-    date: 'Aug 2025 – Sep 2025',
-    desc: 'Labeled about 1,000 3D intraoral scans for AI model training, color-coding each tooth by defined criteria in a Python-based viewer (VTK, Vedo), and processed 3D mesh data into training-ready datasets.'
-  },
-  {
-    title: 'Site Accountant (Volunteer)',
-    company: 'Residential Site Management',
-    subtitle: '',
-    date: 'Jun 2022 – Present',
-    desc: 'Manage the finances of a 60-resident complex: monthly financial reports and analysis in Excel, payment records and bank reconciliation.'
-  }
-];
-
-const education = [
-  {
-    level: "Bachelor's Degree",
-    field: 'Mathematics (English)',
-    school: 'Abant Izzet Baysal University',
-    desc: 'Mathematical modeling, statistics, probability and linear algebra.'
-  },
-  {
-    level: 'Associate Degree',
-    field: 'Computer Programming',
-    school: 'Anadolu University',
-    desc: 'SQL and Python, database design, query optimization and data-driven application development.'
-  }
-];
-
-const certifications = [
-  { name: 'Web Build Program (Full-Stack)', org: 'YOBODOBO', date: '2026' },
-  { name: 'GitHub Workshop', org: 'Management Information Society', date: '2026' },
-  { name: 'SQL / PostgreSQL Bootcamp', org: 'TurkStudentCo', date: '2025' },
-  { name: 'SQL Excellence Bootcamp', org: 'Techcareer.net', date: '2024' },
-  { name: 'Python & AI Fundamentals', org: 'Global AI Hub', date: '2024' }
-];
-
-const languages = [
-  { name: 'Turkish', level: 'Native' },
-  { name: 'English', level: 'B2' },
-  { name: 'French', level: 'A2' }
-];
+import { experiences, education, certifications, languages } from '../data/experience';
 
 const SubHeading = ({ icon: Icon, children }) => (
   <div className="flex items-center gap-2 mb-4 text-xs uppercase tracking-widest text-[var(--color-text-light)]">
@@ -83,7 +17,7 @@ const TimelineItem = ({ exp, index }) => {
     <div className="relative flex items-start w-full mb-12 md:mb-0">
       {/* Mobile layout: all items left-aligned with left border */}
       <div className="md:hidden w-full pl-8 border-l-2 border-transparent ml-4">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -107,7 +41,7 @@ const TimelineItem = ({ exp, index }) => {
             {exp.subtitle && <div className={`text-xs mt-0.5 ${isLeft ? 'text-[var(--color-text-light)]' : 'text-black/50 font-medium'}`}>{exp.subtitle}</div>}
             <p className={`text-xs leading-relaxed mt-3 ${isLeft ? 'text-[var(--color-text-light)]' : 'text-black/80'}`}>{exp.desc}</p>
           </div>
-        </motion.div>
+        </m.div>
       </div>
 
       {/* Desktop layout: alternating left/right */}
@@ -115,7 +49,7 @@ const TimelineItem = ({ exp, index }) => {
         {/* Left side */}
         <div className={`pr-10 ${isLeft ? 'flex justify-end' : ''}`}>
           {isLeft && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.3 }}
@@ -132,13 +66,13 @@ const TimelineItem = ({ exp, index }) => {
                 {exp.subtitle && <div className="text-[var(--color-text-light)] text-xs mt-0.5">{exp.subtitle}</div>}
                 <p className="text-[var(--color-text-light)] text-xs leading-relaxed mt-3">{exp.desc}</p>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </div>
 
         {/* Center dot */}
         <div className="flex flex-col items-center">
-          <motion.div
+          <m.div
             initial={{ scale: 0, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true, amount: 0.5 }}
@@ -150,7 +84,7 @@ const TimelineItem = ({ exp, index }) => {
         {/* Right side */}
         <div className={`pl-10 ${!isLeft ? 'flex justify-start' : ''}`}>
           {!isLeft && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.3 }}
@@ -166,7 +100,7 @@ const TimelineItem = ({ exp, index }) => {
                 {exp.subtitle && <div className="text-black/50 text-xs mt-0.5 font-medium">{exp.subtitle}</div>}
                 <p className="text-black/80 text-xs leading-relaxed mt-3">{exp.desc}</p>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </div>
       </div>
@@ -186,7 +120,7 @@ const Experience = () => {
     <section id="Experience" className="py-20 px-5 text-center bg-gradient-to-br from-[var(--color-dark-bg)] to-[#0a0e1a] relative scroll-mt-2">
       <div className="max-w-5xl mx-auto">
         {/* Heading */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -196,7 +130,7 @@ const Experience = () => {
           <h2 className="text-4xl uppercase font-bold text-white relative inline-block after:content-[''] after:absolute after:-bottom-3 after:left-1/2 after:-translate-x-1/2 after:w-[60px] after:h-1 after:bg-[var(--color-accent)] after:rounded-sm">
             Experience & Education
           </h2>
-        </motion.div>
+        </m.div>
 
         {/* Experience container */}
         <h3 className="text-xl uppercase font-semibold text-[var(--color-accent)] tracking-widest mb-10">Experience</h3>
@@ -204,7 +138,7 @@ const Experience = () => {
         <div ref={containerRef} className="relative">
           {/* Vertical line (mobile) */}
           <div className="md:hidden absolute left-4 top-0 bottom-0 w-0.5 bg-white/5">
-            <motion.div
+            <m.div
               style={{ height: lineHeight }}
               className="w-full bg-gradient-to-b from-[var(--color-accent)] to-[var(--color-accent)]/20"
             />
@@ -212,7 +146,7 @@ const Experience = () => {
 
           {/* Vertical line (desktop) */}
           <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-white/5">
-            <motion.div
+            <m.div
               style={{ height: lineHeight }}
               className="w-full bg-gradient-to-b from-[var(--color-accent)] to-[var(--color-accent)]/20"
             />
@@ -228,7 +162,7 @@ const Experience = () => {
 
         {/* Education & certifications container */}
         <h3 className="text-xl uppercase font-semibold text-[var(--color-accent)] tracking-widest mt-24 md:mt-28 mb-10">Education & Certifications</h3>
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -283,7 +217,7 @@ const Experience = () => {
               </div>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
 
       {/* Bottom Glow Line */}

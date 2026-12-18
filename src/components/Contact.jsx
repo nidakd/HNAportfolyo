@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { FaLinkedin as Linkedin, FaGithub as Github, FaInstagram as Instagram, FaEnvelope as Mail } from 'react-icons/fa';
 
 const Contact = () => {
@@ -14,7 +14,7 @@ const Contact = () => {
   return (
     <section id="Contact" className="py-20 px-5 text-center bg-[var(--color-darker-bg)] relative scroll-mt-2">
       <div className="max-w-5xl mx-auto">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -24,13 +24,13 @@ const Contact = () => {
           <h2 className="text-4xl uppercase font-bold mb-4 text-white relative inline-block after:content-[''] after:absolute after:-bottom-2.5 after:left-1/2 after:-translate-x-1/2 after:w-[60px] after:h-1 after:bg-[var(--color-accent)] after:rounded-sm">
             Get In Touch
           </h2>
-        </motion.div>
+        </m.div>
 
         {/* Bento Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 grid-rows-[auto_auto] gap-4 text-left">
 
           {/* LinkedIn — tall left */}
-          <motion.a
+          <m.a
             href="https://www.linkedin.com/in/nidaakdogan/"
             target="_blank" rel="noopener noreferrer"
             custom={0} variants={cardVariants}
@@ -44,10 +44,10 @@ const Contact = () => {
               <p className="text-[var(--color-text-light)] text-xs mb-1 uppercase tracking-widest">Connect</p>
               <h3 className="text-white text-2xl font-bold">LinkedIn</h3>
             </div>
-          </motion.a>
+          </m.a>
 
           {/* GitHub — wide top right */}
-          <motion.a
+          <m.a
             href="https://github.com/nidakd"
             target="_blank" rel="noopener noreferrer"
             custom={1} variants={cardVariants}
@@ -62,10 +62,10 @@ const Contact = () => {
               <h3 className="text-white text-xl font-bold">GitHub</h3>
               <p className="text-[var(--color-text-light)] text-sm mt-1">@nidakd</p>
             </div>
-          </motion.a>
+          </m.a>
 
           {/* Instagram — top far right */}
-          <motion.a
+          <m.a
             href="https://www.instagram.com/hnidakd/"
             target="_blank" rel="noopener noreferrer"
             custom={2} variants={cardVariants}
@@ -80,10 +80,10 @@ const Contact = () => {
               <h3 className="text-white text-xl font-bold">Instagram</h3>
               <p className="text-[var(--color-text-light)] text-sm mt-1">@hnidakd</p>
             </div>
-          </motion.a>
+          </m.a>
 
           {/* Email — wide bottom, spans remaining 3 cols */}
-          <motion.a
+          <m.a
             href="mailto:hasibenidaakdogan@gmail.com"
             custom={3} variants={cardVariants}
             initial="hidden" whileInView="visible"
@@ -101,7 +101,7 @@ const Contact = () => {
             <span className="text-black font-semibold text-sm border border-black/30 rounded-full px-5 py-2 group-hover:bg-black group-hover:text-[var(--color-accent)] transition-colors duration-300 whitespace-nowrap">
               Say hello →
             </span>
-          </motion.a>
+          </m.a>
 
         </div>
 

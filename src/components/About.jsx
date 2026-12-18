@@ -1,9 +1,9 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 const HighlightText = ({ children, delay }) => (
   <span className="relative inline-block px-2 py-0.5 mx-1 z-10 whitespace-nowrap">
-    <motion.span
+    <m.span
       className="absolute inset-0 bg-[var(--color-accent)] rounded-md z-[-1]"
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
@@ -11,7 +11,7 @@ const HighlightText = ({ children, delay }) => (
       transition={{ duration: 0.5, delay, ease: "circOut" }}
       style={{ originX: 0 }}
     />
-    <motion.span
+    <m.span
       initial={{ color: "#ffffff" }}
       whileInView={{ color: "#000000" }}
       viewport={{ once: true }}
@@ -19,7 +19,7 @@ const HighlightText = ({ children, delay }) => (
       style={{ display: "inline-block" }}
     >
       {children}
-    </motion.span>
+    </m.span>
   </span>
 );
 
@@ -29,30 +29,30 @@ const About = () => {
       {/* Heading on the left */}
       <div className="w-full md:w-3/4 lg:w-full text-left">
         <h2 className="text-lg md:text-3xl uppercase lg:text-6xl font-medium leading-relaxed text-white flex flex-col items-start gap-2 md:gap-3">
-          <motion.span
+          <m.span
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0 }}
           >
             Combining <HighlightText delay={0.5}>mathematical thinking</HighlightText>
-          </motion.span>
-          <motion.span
+          </m.span>
+          <m.span
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             with <HighlightText delay={0.9}>software skills</HighlightText>
-          </motion.span>
-          <motion.span
+          </m.span>
+          <m.span
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.4 }}
           >
             to solve problems <HighlightText delay={1.3}>analytically</HighlightText>.
-          </motion.span>
+          </m.span>
         </h2>
       </div>
 
@@ -60,7 +60,7 @@ const About = () => {
       <div className="w-full flex justify-end">
         <div className="w-full md:w-3/4 lg:w-1/2 space-y-8 text-left">
           <div className="space-y-4">
-            <motion.p
+            <m.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -70,24 +70,24 @@ const About = () => {
               I am a Software Developer with a B.Sc. in Mathematics (English) from Abant Izzet Baysal University and an
               associate degree in Computer Programming from Anadolu University. I build data-driven applications with
               Python and SQL, combining mathematical thinking with software skills to solve problems analytically.
-            </motion.p>
+            </m.p>
 
-            <motion.p
+            <m.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: 0.2 }}
               className="text-[var(--color-text-light)] text-sm md:text-base leading-relaxed"
             >
-              My work ranges from an event-driven, machine-learning-assisted decision engine I designed end to end, to an
-              AI legal research assistant built at a 24-hour hackathon and full-stack web applications. At Armada Yazılım
+              My work ranges from an event-driven, machine-learning-assisted decision engine I designed end to end, to a
+              multi-tenant dues and accounting platform and full-stack web applications. At Armada Yazılım
               (Bilişim Vadisi) I labeled and processed about 1,000 3D intraoral scans for AI model training with VTK and
               Vedo, and at Serbay I developed CMS-based websites and wrote Python scripts for data extraction and
               validation. As a volunteer site accountant since 2022, I prepare monthly financial reports for a 60-resident
               complex, which keeps my focus on data accuracy.
-            </motion.p>
+            </m.p>
 
-            <motion.p
+            <m.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -97,10 +97,10 @@ const About = () => {
               As Software & Technical Team Lead at GDG on Campus, I led a team of 5+ and co-organized 48 events reaching
               over 1,500 participants; today I continue as a mentor in the same community. I also mentored in mathematics
               at the NASA International Space Apps Challenge 2025.
-            </motion.p>
+            </m.p>
           </div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -112,7 +112,7 @@ const About = () => {
               </span>
               Let's connect
             </a>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>
